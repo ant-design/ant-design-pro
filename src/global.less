@@ -1,3 +1,22 @@
+/* Noto Sans Arabic (SIL OFL 1.1, see public/fonts). Arabic blocks only, so
+   Latin text never downloads it. Used only where the stack below asks for it. */
+@font-face {
+  font-family: 'Noto Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/noto-sans-arabic-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Noto Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/noto-sans-arabic-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 @font-face {
   font-family: "AlibabaSans";
   font-style: normal;
@@ -53,7 +72,7 @@ body,
 html:lang(ar),
 html:lang(ar) body,
 html:lang(ar) #root {
-  font-family: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', system-ui, sans-serif;
+  font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Geeza Pro', system-ui, sans-serif;
 }
 
 /* The sider collapse arrow points the wrong way on a right-hand sider. */

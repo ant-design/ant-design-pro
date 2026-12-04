@@ -33,7 +33,7 @@ const loginPath = '/user/login';
 // Arabic (ar-EG) is right-to-left: antd uses RTL and an Arabic-first font
 // stack, and the document gets lang/dir. Other locales are left unchanged.
 const arabicFontFamily =
-  "'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', system-ui, sans-serif";
+  "'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Geeza Pro', system-ui, sans-serif";
 
 const isArabicLocale = () => getLocale() === 'ar-EG';
 
