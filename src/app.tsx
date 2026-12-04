@@ -1,12 +1,9 @@
 import { LinkOutlined } from '@ant-design/icons';
 import type { Settings as LayoutSettings } from '@ant-design/pro-components';
 import { SettingDrawer } from '@ant-design/pro-components';
-import type {
-  RequestConfig,
-  RunTimeLayoutConfig,
-  RuntimeAntdConfig,
-} from '@umijs/max';
+import type { RequestConfig, RunTimeLayoutConfig } from '@umijs/max';
 import { getLocale, history, Link } from '@umijs/max';
+import { ConfigProvider } from 'antd';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import React from 'react';
@@ -30,25 +27,48 @@ import { errorConfig } from './requestErrorConfig';
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/user/login';
 
-// Arabic (ar-EG) is right-to-left: antd uses RTL and an Arabic-first font
-// stack, and the document gets lang/dir. Other locales are left unchanged.
+// Arabic (ar-EG) is right-to-left: antd gets direction rtl and an Arabic-first
+// font stack, and the document gets lang/dir. Other locales are unchanged.
+// This follows the locale at runtime, so the language switcher (which does not
+// reload the page) updates direction, font and document attributes as well.
 const arabicFontFamily =
   "'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Geeza Pro', system-ui, sans-serif";
 
-const isArabicLocale = () => getLocale() === 'ar-EG';
+const isArabicLocale = (lang: string) => lang === 'ar-EG';
 
-/**
- * @see https://umijs.org/docs/max/antd#运行时配置
- */
-export const antd: RuntimeAntdConfig = (memo) => {
-  if (isArabicLocale()) {
-    memo.direction = 'rtl';
-    memo.theme = {
-      ...memo.theme,
-      token: { ...memo.theme?.token, fontFamily: arabicFontFamily },
-    };
-  }
-  return memo;
+const LocaleDirection: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const [lang, setLang] = React.useState(() => getLocale());
+
+  React.useEffect(() => {
+    // umi dispatches 'languagechange' after setLocale(lang, false).
+    const onChange = () => setLang(getLocale());
+    window.addEventListener('languagechange', onChange);
+    return () => window.removeEventListener('languagechange', onChange);
+  }, []);
+
+  const rtl = isArabicLocale(lang);
+
+  React.useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (rtl) {
+      root.lang = 'ar';
+      root.dir = 'rtl';
+    } else {
+      root.removeAttribute('lang');
+      root.removeAttribute('dir');
+    }
+  }, [rtl]);
+
+  return (
+    <ConfigProvider
+      direction={rtl ? 'rtl' : 'ltr'}
+      theme={rtl ? { token: { fontFamily: arabicFontFamily } } : undefined}
+    >
+      {children}
+    </ConfigProvider>
+  );
 };
 
 /**
@@ -61,10 +81,6 @@ export async function getInitialState(): Promise<{
   fetchUserInfo?: () => Promise<API.CurrentUser | undefined>;
   settingDrawerOpen?: boolean;
 }> {
-  if (isArabicLocale()) {
-    document.documentElement.lang = 'ar';
-    document.documentElement.dir = 'rtl';
-  }
   const fetchUserInfo = async () => {
     try {
       const msg = await queryCurrentUser({
@@ -225,9 +241,9 @@ export const request: RequestConfig = {
 
 export function rootContainer(container: React.ReactNode) {
   return (
-    <>
+    <LocaleDirection>
       <OfflineBanner />
       <ErrorBoundary>{container}</ErrorBoundary>
-    </>
+    </LocaleDirection>
   );
 }
