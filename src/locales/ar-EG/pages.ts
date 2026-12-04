@@ -75,7 +75,8 @@ export default {
   'pages.searchTable.title': 'جدول الاستعلام',
   'pages.searchTable.new': 'جديد',
   'pages.searchTable.chosen': 'المحدد:',
-  'pages.searchTable.item': 'عناصر',
+  'pages.searchTable.item':
+    '{count, plural, zero {عناصر} one {عنصر} two {عنصران} few {عناصر} many {عنصرًا} other {عنصر}}',
   'pages.searchTable.totalServiceCalls': 'إجمالي عدد استدعاءات الخدمة',
   'pages.searchTable.tenThousand': '0000',
   'pages.searchTable.batchDeletion': 'حذف جماعي',
