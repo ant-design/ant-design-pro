@@ -18,12 +18,14 @@ const useStyles = createStyles(({ token }) => {
     },
     metaWrap: {
       float: 'left',
+      'html[dir="rtl"] &': { float: 'right' },
     },
     avatar: {
       position: 'relative',
       top: '4px',
       float: 'left',
-      marginRight: '20px',
+      marginInlineEnd: '20px',
+      'html[dir="rtl"] &': { float: 'right' },
       img: { borderRadius: '100%' },
     },
     meta: {
@@ -35,7 +37,7 @@ const useStyles = createStyles(({ token }) => {
     action: {
       position: 'absolute',
       top: '4px',
-      right: '0',
+      insetInlineEnd: '0',
       lineHeight: '1',
       cursor: 'pointer',
     },

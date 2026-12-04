@@ -56,6 +56,11 @@ html:lang(ar) #root {
   font-family: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', system-ui, sans-serif;
 }
 
+/* The sider collapse arrow points the wrong way on a right-hand sider. */
+html[dir='rtl'] .ant-pro-sider-collapsed-button {
+  transform: scaleX(-1);
+}
+
 .colorWeak {
   filter: invert(80%);
 }

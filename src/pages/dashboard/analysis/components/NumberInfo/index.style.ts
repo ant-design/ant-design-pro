@@ -3,7 +3,7 @@ import { createStyles } from 'antd-style';
 const useStyles = createStyles(({ token }) => {
   return {
     suffix: {
-      marginLeft: '4px',
+      marginInlineStart: '4px',
       color: token.colorText,
       fontSize: '16px',
       fontStyle: 'normal',
@@ -40,7 +40,7 @@ const useStyles = createStyles(({ token }) => {
       verticalAlign: 'top',
     },
     anticon: {
-      marginLeft: '4px',
+      marginInlineStart: '4px',
       fontSize: '12px',
       transform: 'scale(0.82)',
     },

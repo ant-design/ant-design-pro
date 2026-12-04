@@ -23,7 +23,7 @@ export default {
   'app.setting.hideheader': 'إخفاء رأس الصفحة عند التمرير',
   'app.setting.hideheader.hint': 'يعمل عند تفعيل خيار إخفاء رأس الصفحة',
   'app.setting.othersettings': 'إعدادات أخرى',
-  'app.setting.weakmode': 'وضع مناسب لعمى الألوان',
+  'app.setting.weakmode': 'وضع تسهيل الرؤية للمصابين بعمى الألوان',
   'app.setting.copy': 'نسخ الإعدادات',
   'app.setting.copyinfo':
     'تم النسخ بنجاح، يرجى استبدال defaultSettings في src/models/setting.js',
