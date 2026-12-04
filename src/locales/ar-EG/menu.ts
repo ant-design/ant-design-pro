@@ -19,7 +19,7 @@ export default {
   'menu.form.step-form': 'نموذج متعدد الخطوات',
   'menu.form.step-form.info': 'نموذج متعدد الخطوات (إدخال بيانات التحويل)',
   'menu.form.step-form.confirm': 'نموذج متعدد الخطوات (تأكيد بيانات التحويل)',
-  'menu.form.step-form.result': 'نموذج متعدد الخطوات (اكتمل)',
+  'menu.form.step-form.result': 'نموذج متعدد الخطوات (مكتمل)',
   'menu.form.advanced-form': 'نموذج متقدم',
   'menu.list': 'القوائم',
   'menu.list.table-list': 'جدول البحث',
