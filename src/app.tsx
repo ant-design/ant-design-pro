@@ -1,8 +1,12 @@
 import { LinkOutlined } from '@ant-design/icons';
 import type { Settings as LayoutSettings } from '@ant-design/pro-components';
 import { SettingDrawer } from '@ant-design/pro-components';
-import type { RequestConfig, RunTimeLayoutConfig } from '@umijs/max';
-import { history, Link } from '@umijs/max';
+import type {
+  RequestConfig,
+  RunTimeLayoutConfig,
+  RuntimeAntdConfig,
+} from '@umijs/max';
+import { getLocale, history, Link } from '@umijs/max';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import React from 'react';
@@ -26,6 +30,27 @@ import { errorConfig } from './requestErrorConfig';
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/user/login';
 
+// Arabic (ar-EG) is right-to-left: antd uses RTL and an Arabic-first font
+// stack, and the document gets lang/dir. Other locales are left unchanged.
+const arabicFontFamily =
+  "'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', system-ui, sans-serif";
+
+const isArabicLocale = () => getLocale() === 'ar-EG';
+
+/**
+ * @see https://umijs.org/docs/max/antd#运行时配置
+ */
+export const antd: RuntimeAntdConfig = (memo) => {
+  if (isArabicLocale()) {
+    memo.direction = 'rtl';
+    memo.theme = {
+      ...memo.theme,
+      token: { ...memo.theme?.token, fontFamily: arabicFontFamily },
+    };
+  }
+  return memo;
+};
+
 /**
  * @see https://umijs.org/docs/api/runtime-config#getinitialstate
  * */
@@ -36,6 +61,10 @@ export async function getInitialState(): Promise<{
   fetchUserInfo?: () => Promise<API.CurrentUser | undefined>;
   settingDrawerOpen?: boolean;
 }> {
+  if (isArabicLocale()) {
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+  }
   const fetchUserInfo = async () => {
     try {
       const msg = await queryCurrentUser({
