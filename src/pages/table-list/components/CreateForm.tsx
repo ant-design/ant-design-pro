@@ -41,7 +41,7 @@ const CreateForm: FC<CreateFormProps> = (props) => {
   return (
     <>
       {contextHolder}
-      <ModalForm
+      <ModalForm<Pick<API.RuleListItem, 'name' | 'desc'>>
         title={intl.formatMessage({
           id: 'pages.searchTable.createForm.newRule',
           defaultMessage: 'New rule',
@@ -55,7 +55,7 @@ const CreateForm: FC<CreateFormProps> = (props) => {
         modalProps={{ okButtonProps: { loading } }}
         onFinish={async (value) => {
           try {
-            await run({ data: value as API.RuleListItem });
+            await run(value);
             return true;
           } catch {
             return false;
