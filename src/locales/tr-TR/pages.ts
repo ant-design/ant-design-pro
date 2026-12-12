@@ -1,0 +1,88 @@
+export default {
+  'pages.layouts.userLayout.title':
+    'Ant Design, Xihu bölgesinin en etkili web tasarım standardıdır',
+  'pages.login.accountLogin.tab': 'Hesap ile Giriş',
+  'pages.login.accountLogin.errorMessage':
+    'Kullanıcı adı veya şifre hatalı (admin/ant.design)',
+  'pages.login.failure': 'Giriş başarısız, lütfen tekrar deneyin!',
+  'pages.login.success': 'Giriş başarılı!',
+  'pages.login.username.placeholder': 'Kullanıcı adı: admin veya user',
+  'pages.login.username.required': 'Lütfen kullanıcı adınızı girin!',
+  'pages.login.password.placeholder': 'Şifre: ant.design',
+  'pages.login.password.required': 'Lütfen şifrenizi girin!',
+  'pages.login.phoneLogin.tab': 'Telefon ile Giriş',
+  'pages.login.phoneLogin.errorMessage': 'Doğrulama kodu hatalı',
+  'pages.login.phoneNumber.placeholder': 'Telefon Numarası',
+  'pages.login.phoneNumber.required': 'Lütfen telefon numaranızı girin!',
+  'pages.login.phoneNumber.invalid': 'Telefon numarası geçersiz!',
+  'pages.login.captcha.placeholder': 'Doğrulama Kodu',
+  'pages.login.captcha.required': 'Lütfen doğrulama kodunu girin!',
+  'pages.login.phoneLogin.getVerificationCode': 'Kod Al',
+  'pages.getCaptchaSecondText': 'sn',
+  'pages.login.rememberMe': 'Beni hatırla',
+  'pages.login.forgotPassword': 'Şifremi Unuttum?',
+  'pages.login.submit': 'Giriş Yap',
+  'pages.login.loginWith': 'Diğer giriş yöntemleri:',
+  'pages.login.registerAccount': 'Hesap Oluştur',
+  'pages.welcome.link': 'Hoş Geldiniz',
+  'pages.welcome.celebrationTitle': 'Ant Design Pro {v6} sürümüne hoş geldiniz',
+  'pages.welcome.alertMessage':
+    'Daha hızlı ve daha güçlü ağır hizmet bileşenleri yayınlandı.',
+  'pages.welcome.infoCard.umi.title': 'umi hakkında bilgi edinin',
+  'pages.welcome.infoCard.umi.desc':
+    'umi, yönlendirme tabanlı, genişletilebilir ve kurumsal düzeyde bir frontend çatısıdır; hem yapılandırma tabanlı hem de kural tabanlı rotaları destekler.',
+  'pages.welcome.infoCard.antd.title': 'Ant Design hakkında bilgi edinin',
+  'pages.welcome.infoCard.antd.desc':
+    'antd, Ant Design sistemine dayanan bir React UI bileşen kütüphanesidir ve ağırlıklı olarak kurumsal orta katman ürünleri için tasarlanmıştır.',
+  'pages.welcome.infoCard.procomponents.title':
+    'Pro Components hakkında bilgi edinin',
+  'pages.welcome.infoCard.procomponents.desc':
+    'ProComponents, Ant Design üzerine daha üst düzeyde soyutlanmış şablon bileşenler sunar ve "tek bileşen, tek sayfa" yaklaşımını benimser.',
+  'pages.404.subTitle': 'Üzgünüz, ziyaret ettiğiniz sayfa mevcut değil.',
+  'pages.404.buttonText': 'Ana Sayfaya Dön',
+  'pages.admin.subPage.title':
+    'Bu sayfayı yalnızca yöneticiler görüntüleyebilir',
+  'pages.admin.subPage.alertMessage':
+    'Umi UI artık yayında; denemek için npm run ui komutunu çalıştırın.',
+  'pages.searchTable.createForm.newRule': 'Yeni Kural',
+  'pages.searchTable.updateForm.ruleConfig': 'Kural yapılandırması',
+  'pages.searchTable.updateForm.basicConfig': 'Temel Bilgiler',
+  'pages.searchTable.updateForm.ruleName.nameLabel': 'Kural Adı',
+  'pages.searchTable.updateForm.ruleName.nameRules':
+    'Lütfen kural adını girin!',
+  'pages.searchTable.updateForm.ruleDesc.descLabel': 'Kural Açıklaması',
+  'pages.searchTable.updateForm.ruleDesc.descPlaceholder':
+    'Lütfen en az beş karakter girin',
+  'pages.searchTable.updateForm.ruleDesc.descRules':
+    'Lütfen en az beş karakterlik bir kural açıklaması girin!',
+  'pages.searchTable.updateForm.ruleProps.title': 'Özellikleri Yapılandır',
+  'pages.searchTable.updateForm.object': 'İzlenen Nesne',
+  'pages.searchTable.updateForm.ruleProps.templateLabel': 'Kural Şablonu',
+  'pages.searchTable.updateForm.ruleProps.typeLabel': 'Kural Türü',
+  'pages.searchTable.updateForm.schedulingPeriod.title':
+    'Zamanlama Periyodunu Ayarla',
+  'pages.searchTable.updateForm.schedulingPeriod.timeLabel': 'Başlangıç Zamanı',
+  'pages.searchTable.updateForm.schedulingPeriod.timeRules':
+    'Lütfen bir başlangıç zamanı seçin!',
+  'pages.searchTable.titleDesc': 'Açıklama',
+  'pages.searchTable.ruleName': 'Kural adı zorunludur',
+  'pages.searchTable.titleCallNo': 'Servis Çağrısı Sayısı',
+  'pages.searchTable.titleStatus': 'Durum',
+  'pages.searchTable.nameStatus.default': 'varsayılan',
+  'pages.searchTable.nameStatus.running': 'çalışıyor',
+  'pages.searchTable.nameStatus.online': 'çevrimiçi',
+  'pages.searchTable.nameStatus.abnormal': 'hatalı',
+  'pages.searchTable.titleUpdatedAt': 'Son Zamanlama',
+  'pages.searchTable.exception': 'Lütfen hatanın nedenini girin!',
+  'pages.searchTable.titleOption': 'İşlem',
+  'pages.searchTable.config': 'Yapılandırma',
+  'pages.searchTable.subscribeAlert': 'Uyarılara abone ol',
+  'pages.searchTable.title': 'Sorgu Formu',
+  'pages.searchTable.new': 'Yeni',
+  'pages.searchTable.chosen': 'seçildi',
+  'pages.searchTable.item': 'öğe',
+  'pages.searchTable.totalServiceCalls': 'Toplam Servis Çağrısı Sayısı',
+  'pages.searchTable.tenThousand': '0000',
+  'pages.searchTable.batchDeletion': 'Toplu Sil',
+  'pages.searchTable.batchApproval': 'Toplu Onayla',
+};
