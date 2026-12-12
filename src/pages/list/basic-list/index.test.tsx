@@ -1,5 +1,9 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  focusManager,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import type { BasicListItemDataType } from './data.d';
 import * as service from './service';
@@ -77,6 +81,10 @@ describe('BasicList', () => {
     vi.mocked(service.queryFakeList).mockResolvedValue({
       data: { list: [existing] },
     });
+  });
+
+  afterEach(() => {
+    focusManager.setFocused(undefined);
   });
 
   it('shows a task added from the modal', async () => {
@@ -177,5 +185,25 @@ describe('BasicList', () => {
     await expect.element(screen.getByText('New task')).toBeInTheDocument();
     await expect.element(screen.getByText('Alipay')).not.toBeInTheDocument();
     await expect.element(screen.getByText('Ant Design')).toBeInTheDocument();
+  });
+
+  it('keeps an added task when the window gets focus again', async () => {
+    vi.mocked(service.addFakeList).mockResolvedValue({
+      data: { list: [makeItem('fake-list-1', 'New task'), existing] },
+    });
+    const screen = await renderList();
+    await expect.element(screen.getByText('Alipay')).toBeInTheDocument();
+
+    await screen.getByRole('button', { name: /添加/ }).click();
+    await screen.getByRole('button', { name: 'submit-operation' }).click();
+    await expect.element(screen.getByText('New task')).toBeInTheDocument();
+
+    focusManager.setFocused(false);
+    focusManager.setFocused(true);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+
+    // A refetch would bring back the regenerated list without the new task
+    expect(service.queryFakeList).toHaveBeenCalledTimes(1);
+    await expect.element(screen.getByText('New task')).toBeInTheDocument();
   });
 });

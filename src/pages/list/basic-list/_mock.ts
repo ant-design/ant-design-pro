@@ -37,7 +37,7 @@ function postFakeList(req: Request, res: Response) {
     case 'post':
       result.unshift({
         ...body,
-        id: `fake-list-${Date.now()}`,
+        id: `fake-list-${crypto.randomUUID()}`,
         createdAt: Date.now(),
       });
       break;

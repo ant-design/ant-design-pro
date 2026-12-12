@@ -81,6 +81,8 @@ const BasicList: FC = () => {
   const { data: listData, isLoading: loading } = useQuery({
     queryKey: ['basic-list'],
     queryFn: () => queryFakeList({ count: 50 }).then((res) => res.data),
+    // A refetch from the stateless demo APIs would drop the changes made here
+    staleTime: Infinity,
   });
 
   const queryClient = useQueryClient();
