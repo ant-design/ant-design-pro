@@ -94,8 +94,10 @@ const BasicList: FC = () => {
       }
       return addFakeList(params);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['basic-list'] });
+    // The demo APIs keep no state, so a refetch would drop the change:
+    // show the list the POST returns instead.
+    onSuccess: (result) => {
+      queryClient.setQueryData(['basic-list'], result.data);
     },
   });
 
