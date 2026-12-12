@@ -202,8 +202,12 @@ const BasicList: FC = () => {
   };
   const handleSubmit = (values: BasicListItemDataType) => {
     setDone(true);
-    const method = values?.id ? 'update' : 'add';
-    runListOperation(method, values);
+    // The form has no id field, so take it from the task being edited
+    if (current?.id) {
+      runListOperation('update', { ...values, id: current.id });
+    } else {
+      runListOperation('add', values);
+    }
   };
   return (
     <div>

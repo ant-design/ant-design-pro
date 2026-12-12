@@ -17,7 +17,8 @@ vi.mock('./service', () => ({
 
 let nextTitle = 'New task';
 
-// Stand-in for the modal form: submitting adds a task, or renames the one being edited
+// Stand-in for the modal form: submitting adds a task, or renames the one being edited.
+// Like the real form, it submits only its fields, so the values carry no id.
 vi.mock('./components/OperationModal', () => ({
   default: ({ open, current, onSubmit }: any) =>
     open ? (
@@ -26,7 +27,7 @@ vi.mock('./components/OperationModal', () => ({
         onClick={() =>
           onSubmit(
             current?.id
-              ? { ...current, title: 'Renamed task' }
+              ? { title: 'Renamed task', owner: current.owner }
               : { title: nextTitle, owner: 'Serati Ma' },
           )
         }
