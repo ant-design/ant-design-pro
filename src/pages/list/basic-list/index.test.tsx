@@ -160,6 +160,46 @@ describe('BasicList', () => {
     expect(document.querySelectorAll('.ant-list-item')).toHaveLength(3);
   });
 
+  it('grows the full 50-task list to 52 after two adds', async () => {
+    // The page asks for 50 tasks, and each add answers with the new task plus a fresh 50
+    const fresh = Array.from({ length: 50 }, (_, i) =>
+      makeItem(`fake-list-${i}`, `Seed task ${i}`),
+    );
+    vi.mocked(service.queryFakeList).mockResolvedValue({
+      data: { list: fresh },
+    });
+    let nextId = 50;
+    vi.mocked(service.addFakeList).mockImplementation(async (params: any) => ({
+      data: {
+        list: [makeItem(`fake-list-${nextId++}`, params.title), ...fresh],
+      },
+    }));
+    const screen = await renderList();
+    await expect
+      .element(screen.getByText('Seed task 0', { exact: true }))
+      .toBeInTheDocument();
+
+    nextTitle = 'Task A';
+    await screen.getByRole('button', { name: /添加/ }).click();
+    await screen.getByRole('button', { name: 'submit-operation' }).click();
+    await expect.element(screen.getByText('Task A')).toBeInTheDocument();
+
+    nextTitle = 'Task B';
+    await screen.getByRole('button', { name: /添加/ }).click();
+    await screen.getByRole('button', { name: 'submit-operation' }).click();
+    await expect.element(screen.getByText('Task B')).toBeInTheDocument();
+    await expect.element(screen.getByText('Task A')).toBeInTheDocument();
+
+    const cached = queryClient.getQueryData<{ list: BasicListItemDataType[] }>([
+      'basic-list',
+    ]);
+    expect(cached?.list).toHaveLength(52);
+    // 52 tasks at five a page
+    await expect
+      .element(screen.getByTitle('11', { exact: true }))
+      .toBeInTheDocument();
+  });
+
   it('keeps a deleted task gone after a later add', async () => {
     const other = makeItem('fake-list-1', 'Ant Design');
     vi.mocked(service.queryFakeList).mockResolvedValue({
