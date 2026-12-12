@@ -28,7 +28,6 @@ import {
 import useStyles from './style.style';
 
 const { Search } = Input;
-const LIST_COUNT = 50;
 const Info: FC<{
   title: React.ReactNode;
   value: React.ReactNode;
@@ -81,25 +80,39 @@ const BasicList: FC = () => {
   >(undefined);
   const { data: listData, isLoading: loading } = useQuery({
     queryKey: ['basic-list'],
-    queryFn: () => queryFakeList({ count: LIST_COUNT }).then((res) => res.data),
+    queryFn: () => queryFakeList({ count: 50 }).then((res) => res.data),
   });
 
   const queryClient = useQueryClient();
   const { mutate: postRun } = useMutation({
     mutationFn: async ({ method, params }: { method: string; params: any }) => {
-      const data = { ...params, count: LIST_COUNT };
       if (method === 'remove') {
-        return removeFakeList(data);
+        return removeFakeList(params);
       }
       if (method === 'update') {
-        return updateFakeList(data);
+        return updateFakeList(params);
       }
-      return addFakeList(data);
+      return addFakeList(params);
     },
-    // The demo APIs keep no state, so a refetch would drop the change:
-    // show the list the POST returns instead.
-    onSuccess: (result) => {
-      queryClient.setQueryData(['basic-list'], result.data);
+    // The demo APIs are stateless, so apply the change to the list on screen
+    onSuccess: (result, { method, params }) => {
+      queryClient.setQueryData(
+        ['basic-list'],
+        (old?: { list: BasicListItemDataType[] }) => {
+          const list = old?.list ?? [];
+          if (method === 'remove') {
+            return { list: list.filter((item) => item.id !== params.id) };
+          }
+          if (method === 'update') {
+            return {
+              list: list.map((item) =>
+                item.id === params.id ? { ...item, ...params } : item,
+              ),
+            };
+          }
+          return { list: [result.data.list[0], ...list] };
+        },
+      );
     },
   });
 

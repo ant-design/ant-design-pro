@@ -24,7 +24,8 @@ function postFakeList(req: Request, res: Response) {
 
   switch (method) {
     case 'delete':
-      result = result.filter((item) => item.id !== id);
+      sourceData = sourceData.filter((item) => item.id !== id);
+      result = sourceData;
       break;
     case 'update':
       result.forEach((item, i) => {
@@ -36,7 +37,7 @@ function postFakeList(req: Request, res: Response) {
     case 'post':
       result.unshift({
         ...body,
-        id: `fake-list-${result.length}`,
+        id: `fake-list-${Date.now()}`,
         createdAt: Date.now(),
       });
       break;

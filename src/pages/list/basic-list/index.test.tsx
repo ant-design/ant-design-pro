@@ -15,6 +15,8 @@ vi.mock('./service', () => ({
   removeFakeList: vi.fn(),
 }));
 
+let nextTitle = 'New task';
+
 // Stand-in for the modal form: submitting adds a task, or renames the one being edited
 vi.mock('./components/OperationModal', () => ({
   default: ({ open, current, onSubmit }: any) =>
@@ -25,7 +27,7 @@ vi.mock('./components/OperationModal', () => ({
           onSubmit(
             current?.id
               ? { ...current, title: 'Renamed task' }
-              : { title: 'New task', owner: 'Serati Ma' },
+              : { title: nextTitle, owner: 'Serati Ma' },
           )
         }
       >
@@ -68,6 +70,7 @@ describe('BasicList', () => {
       },
     });
     vi.clearAllMocks();
+    nextTitle = 'New task';
     // The demo backends regenerate the list on every GET, so a refetch never
     // contains a change made by an earlier POST.
     vi.mocked(service.queryFakeList).mockResolvedValue({
@@ -85,9 +88,8 @@ describe('BasicList', () => {
     await screen.getByRole('button', { name: /添加/ }).click();
     await screen.getByRole('button', { name: 'submit-operation' }).click();
 
-    // count lets the Worker rebuild the list at the size the page loaded
     expect(service.addFakeList).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'New task', count: 50 }),
+      expect.objectContaining({ title: 'New task' }),
     );
     await expect.element(screen.getByText('New task')).toBeInTheDocument();
   });
@@ -123,5 +125,56 @@ describe('BasicList', () => {
       expect.objectContaining({ id: 'fake-list-0' }),
     );
     await expect.element(screen.getByText('Alipay')).not.toBeInTheDocument();
+  });
+
+  it('keeps every task added in a row, although the API keeps no state', async () => {
+    // Like the demo APIs: each response is a fresh list plus the created item
+    vi.mocked(service.addFakeList).mockImplementation(async (params: any) => ({
+      data: { list: [makeItem('fake-list-1', params.title), existing] },
+    }));
+    const screen = await renderList();
+    await expect.element(screen.getByText('Alipay')).toBeInTheDocument();
+
+    nextTitle = 'Task A';
+    await screen.getByRole('button', { name: /添加/ }).click();
+    await screen.getByRole('button', { name: 'submit-operation' }).click();
+    await expect.element(screen.getByText('Task A')).toBeInTheDocument();
+
+    nextTitle = 'Task B';
+    await screen.getByRole('button', { name: /添加/ }).click();
+    await screen.getByRole('button', { name: 'submit-operation' }).click();
+    await expect.element(screen.getByText('Task B')).toBeInTheDocument();
+
+    await expect.element(screen.getByText('Task A')).toBeInTheDocument();
+    await expect.element(screen.getByText('Alipay')).toBeInTheDocument();
+    // Alipay plus the two added tasks
+    expect(document.querySelectorAll('.ant-list-item')).toHaveLength(3);
+  });
+
+  it('keeps a deleted task gone after a later add', async () => {
+    const other = makeItem('fake-list-1', 'Ant Design');
+    vi.mocked(service.queryFakeList).mockResolvedValue({
+      data: { list: [existing, other] },
+    });
+    vi.mocked(service.removeFakeList).mockResolvedValue({
+      data: { list: [other] },
+    });
+    // The stateless API brings the deleted item back in the add response
+    vi.mocked(service.addFakeList).mockResolvedValue({
+      data: { list: [makeItem('fake-list-2', 'New task'), existing, other] },
+    });
+    const screen = await renderList();
+    await expect.element(screen.getByText('Alipay')).toBeInTheDocument();
+
+    await screen.getByRole('button', { name: /更多/ }).first().hover();
+    await screen.getByRole('menuitem', { name: '删除' }).click();
+    await screen.getByRole('button', { name: /确\s*认/ }).click();
+    await expect.element(screen.getByText('Alipay')).not.toBeInTheDocument();
+
+    await screen.getByRole('button', { name: /添加/ }).click();
+    await screen.getByRole('button', { name: 'submit-operation' }).click();
+    await expect.element(screen.getByText('New task')).toBeInTheDocument();
+    await expect.element(screen.getByText('Alipay')).not.toBeInTheDocument();
+    await expect.element(screen.getByText('Ant Design')).toBeInTheDocument();
   });
 });
