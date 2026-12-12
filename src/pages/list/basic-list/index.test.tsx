@@ -85,8 +85,9 @@ describe('BasicList', () => {
     await screen.getByRole('button', { name: /添加/ }).click();
     await screen.getByRole('button', { name: 'submit-operation' }).click();
 
+    // count lets the Worker rebuild the list at the size the page loaded
     expect(service.addFakeList).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'New task' }),
+      expect.objectContaining({ title: 'New task', count: 50 }),
     );
     await expect.element(screen.getByText('New task')).toBeInTheDocument();
   });
@@ -105,5 +106,22 @@ describe('BasicList', () => {
       expect.objectContaining({ id: 'fake-list-0', title: 'Renamed task' }),
     );
     await expect.element(screen.getByText('Renamed task')).toBeInTheDocument();
+  });
+
+  it('removes a deleted task from the list', async () => {
+    vi.mocked(service.removeFakeList).mockResolvedValue({
+      data: { list: [] },
+    });
+    const screen = await renderList();
+    await expect.element(screen.getByText('Alipay')).toBeInTheDocument();
+
+    await screen.getByRole('button', { name: /更多/ }).hover();
+    await screen.getByRole('menuitem', { name: '删除' }).click();
+    await screen.getByRole('button', { name: /确\s*认/ }).click();
+
+    expect(service.removeFakeList).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'fake-list-0' }),
+    );
+    await expect.element(screen.getByText('Alipay')).not.toBeInTheDocument();
   });
 });

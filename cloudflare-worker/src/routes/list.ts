@@ -31,8 +31,9 @@ app.get('/get_list', (c) => {
 // POST /api/post_fake_list
 app.post('/post_fake_list', async (c) => {
   const body = await c.req.json();
-  const { method, id } = body;
-  let result = fakeList(DEFAULT_COUNT);
+  const { method, id, count } = body;
+  // Rebuild the list at the size the client loaded, so an operation does not shrink it
+  let result = fakeList(parseCount(count, DEFAULT_COUNT));
 
   switch (method) {
     case 'delete':

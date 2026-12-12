@@ -28,6 +28,7 @@ import {
 import useStyles from './style.style';
 
 const { Search } = Input;
+const LIST_COUNT = 50;
 const Info: FC<{
   title: React.ReactNode;
   value: React.ReactNode;
@@ -80,19 +81,20 @@ const BasicList: FC = () => {
   >(undefined);
   const { data: listData, isLoading: loading } = useQuery({
     queryKey: ['basic-list'],
-    queryFn: () => queryFakeList({ count: 50 }).then((res) => res.data),
+    queryFn: () => queryFakeList({ count: LIST_COUNT }).then((res) => res.data),
   });
 
   const queryClient = useQueryClient();
   const { mutate: postRun } = useMutation({
     mutationFn: async ({ method, params }: { method: string; params: any }) => {
+      const data = { ...params, count: LIST_COUNT };
       if (method === 'remove') {
-        return removeFakeList(params);
+        return removeFakeList(data);
       }
       if (method === 'update') {
-        return updateFakeList(params);
+        return updateFakeList(data);
       }
-      return addFakeList(params);
+      return addFakeList(data);
     },
     // The demo APIs keep no state, so a refetch would drop the change:
     // show the list the POST returns instead.
