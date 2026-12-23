@@ -15,7 +15,7 @@
     "biome:lint": "biome lint",
     "biome": "biome check --write",
     "openapi": "max openapi",
-    "prepare": "npx husky && max setup",
+    "prepare": "husky && max setup",
     "preview": "max preview --port 8000",
     "preview:build": "max build && max preview --port 8000",
     "record": "cross-env NODE_ENV=development UMI_ENV=test max record --scene=login",
@@ -44,8 +44,8 @@
     "@ant-design/x": "^2.9.0",
     "@ant-design/x-markdown": "^2.9.0",
     "@ant-design/x-sdk": "^2.9.0",
-    "@tanstack/react-query": "^5.104.5",
-    "antd": "^6.6.7",
+    "@tanstack/react-query": "^5.108.9",
+    "antd": "^6.7.4",
     "antd-style": "^4.1.0",
     "china-division": "^2.7.0",
     "clsx": "^2.1.1",
@@ -64,14 +64,12 @@
     "@playwright/test": "^1.64.1",
     "@types/d3": "^7.4.3",
     "@types/express": "^5.0.6",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/react-helmet": "^6.1.11",
     "@types/topojson-client": "^3.1.5",
-    "@types/topojson-specification": "^1.0.5",
-    "@umijs/lint": "^4.7.27",
-    "@umijs/max": "^4.7.27",
+    "@umijs/max": "^4.7.49",
     "@umijs/max-plugin-openapi": "^2.0.3",
     "@umijs/request-record": "^1.1.4",
     "@vitest/browser-playwright": "^5.0.5",
@@ -79,7 +77,6 @@
     "@vitest/ui": "5.0.5",
     "cross-env": "^10.1.0",
     "express": "^5.3.0",
-    "geojson": "^0.5.0",
     "gh-pages": "^6.3.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
@@ -88,7 +85,6 @@
     "react-doctor": "^0.9.18",
     "swagger-ui-dist": "^5.34.0",
     "tailwindcss": "^4.3.3",
-    "ts-node": "^10.9.2",
     "typescript": "^7.0.2",
     "vitest": "5.0.5",
     "vitest-browser-react": "^2.3.0"
@@ -110,7 +106,7 @@
     "postcss": "^8.5.23"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=26.0.0"
   },
   "create-umi": {
     "ignoreScript": [
