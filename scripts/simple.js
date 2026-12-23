@@ -33,9 +33,8 @@ const depsToRemove = ['@ant-design/plots', 'd3', 'topojson-client'];
 
 const devDepsToRemove = [
   '@types/d3',
+  '@types/geojson',
   '@types/topojson-client',
-  '@types/topojson-specification',
-  'geojson',
 ];
 
 // 递归删除目录
