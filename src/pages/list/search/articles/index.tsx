@@ -4,11 +4,11 @@ import {
   MessageOutlined,
   StarOutlined,
 } from '@ant-design/icons';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { Button, Card, Col, Flex, Form, List, Row, Select, Tag } from 'antd';
 import type { DefaultOptionType } from 'antd/es/select';
 import type { FC } from 'react';
-import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArticleListContent, StandardFormRow, TagSelect } from '@/components';
 import { categoryOptions } from '../../mock';
 import type { ListItemDataType } from './data.d';
@@ -48,6 +48,11 @@ const formItemLayout = {
   },
 };
 
+type Filters = {
+  category?: (string | number)[];
+  owner?: string[];
+};
+
 const IconText: React.FC<{
   type: string;
   text: React.ReactNode;
@@ -82,34 +87,38 @@ const IconText: React.FC<{
 const Articles: FC = () => {
   const [form] = Form.useForm();
   const { styles } = useStyles();
-  const filtersRef = useRef<{
-    category?: (string | number)[];
-    owner?: string[];
-  }>({});
+  const [filters, setFilters] = useState<Filters>({});
 
   const {
     data,
     isLoading: loading,
-    isFetching,
-    refetch,
-  } = useQuery({
-    queryKey: ['search-articles', pageSize, filtersRef.current],
-    queryFn: () =>
-      queryFakeList({ count: pageSize, ...filtersRef.current }).then(
-        (res) => res.data,
-      ),
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    queryKey: ['search-articles', pageSize, filters],
+    initialPageParam: 0,
+    queryFn: ({ pageParam, queryKey }) =>
+      queryFakeList({
+        count: pageSize,
+        start: pageParam,
+        ...(queryKey[2] as Filters),
+      }).then((res) => res.data),
+    // The next page starts after the rows already shown. A short page means
+    // the list is exhausted, so there is nothing further to ask for.
+    getNextPageParam: (lastPage, allPages) =>
+      lastPage.list.length < pageSize ? undefined : allPages.length * pageSize,
   });
 
   const loadMore = () => {
-    refetch();
+    fetchNextPage();
   };
-  const loadingMore = isFetching;
+  const loadingMore = isFetchingNextPage;
   const reload = () => {
-    filtersRef.current = form.getFieldsValue();
-    refetch();
+    setFilters(form.getFieldsValue());
   };
 
-  const list = data?.list || [];
+  const list = data?.pages.flatMap((page) => page.list) || [];
   const listItemExtra = <div className={styles.listItemExtra} />;
 
   const setOwner = () => {
@@ -117,14 +126,13 @@ const Articles: FC = () => {
     form.setFieldsValue({
       owner,
     });
-    filtersRef.current = {
-      ...filtersRef.current,
+    setFilters((prev) => ({
+      ...prev,
       owner,
-    };
-    refetch();
+    }));
   };
 
-  const loadMoreDom = list.length > 0 && (
+  const loadMoreDom = hasNextPage && (
     <div style={{ textAlign: 'center', marginTop: 16 }}>
       <Button onClick={loadMore} style={{ paddingLeft: 48, paddingRight: 48 }}>
         {loadingMore ? (
