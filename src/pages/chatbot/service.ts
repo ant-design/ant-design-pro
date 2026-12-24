@@ -6,7 +6,7 @@ export const CHAT_API_URL =
   'https://api.x.ant.design/api/big_model_glm-4.5-flash';
 
 /**
- * Factory — call once per component mount (wrap in useMemo).
+ * Create one provider per mounted chat page.
  * OpenAIChatProvider handles SSE parsing and history accumulation internally.
  */
 export const createChatProvider = () =>

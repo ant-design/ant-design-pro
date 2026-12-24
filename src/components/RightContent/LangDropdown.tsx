@@ -2,7 +2,6 @@ import { CheckOutlined, GlobalOutlined } from '@ant-design/icons';
 import { getAllLocales, getLocale, setLocale } from '@umijs/max';
 import type { MenuProps } from 'antd';
 import { Button } from 'antd';
-import { useMemo } from 'react';
 import HeaderDropdown from '../HeaderDropdown';
 import useHeaderActionStyles from './style';
 
@@ -25,7 +24,7 @@ const onLangClick: MenuProps['onClick'] = ({ key }) => {
 
 export const LangDropdown: React.FC = () => {
   const { styles } = useHeaderActionStyles();
-  const allLocales = useMemo(() => getAllLocales(), []);
+  const allLocales = getAllLocales();
   const currentLocale = getLocale();
   const supportLocales = allLocales.filter((l) => l in localeLabelMap);
 
