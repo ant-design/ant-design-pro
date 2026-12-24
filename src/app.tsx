@@ -28,7 +28,8 @@ const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/user/login';
 
 // Arabic (ar-EG) is right-to-left: antd gets direction rtl and an Arabic-first
-// font stack, and the document gets lang/dir. Other locales are unchanged.
+// font stack, and the document gets dir=rtl. <html lang> always carries the
+// selected locale (en-US, zh-CN, ar-EG, ...); other locales are otherwise unchanged.
 // This follows the locale at runtime, so the language switcher (which does not
 // reload the page) updates direction, font and document attributes as well.
 const arabicFontFamily =
@@ -52,14 +53,9 @@ const LocaleDirection: React.FC<{ children: React.ReactNode }> = ({
 
   React.useLayoutEffect(() => {
     const root = document.documentElement;
-    if (rtl) {
-      root.lang = 'ar';
-      root.dir = 'rtl';
-    } else {
-      root.removeAttribute('lang');
-      root.removeAttribute('dir');
-    }
-  }, [rtl]);
+    root.lang = lang;
+    root.dir = rtl ? 'rtl' : 'ltr';
+  }, [lang, rtl]);
 
   return (
     <ConfigProvider
