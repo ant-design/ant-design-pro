@@ -32,74 +32,48 @@ const genList = (current: number, pageSize: number) => {
 
 let tableListDataSource = genList(1, 100);
 
-function getRule(req: Request, res: Response, u: string) {
-  let realUrl = u;
-  if (!realUrl || Object.prototype.toString.call(realUrl) !== '[object String]') {
-    realUrl = req.url;
-  }
-  const { current = 1, pageSize = 10 } = req.query;
-  const params = parse(realUrl, true).query as unknown as API.PageParams &
-    API.RuleListItem & {
-      sorter: any;
-      filter: any;
-    };
+function getRule(req: Request, res: Response, url?: string) {
+  const requestUrl = typeof url === 'string' && url ? url : req.url;
+  const { name, filter, sorter } = parse(requestUrl, true).query;
+  const current = Math.max(1, Number.parseInt(String(req.query.current), 10) || 1);
+  const pageSize = Math.max(1, Number.parseInt(String(req.query.pageSize), 10) || 10);
+  let dataSource = [...tableListDataSource];
 
-  let dataSource = [...tableListDataSource].slice(
-    ((current as number) - 1) * (pageSize as number),
-    (current as number) * (pageSize as number),
-  );
-  if (params.sorter) {
-    const sorter = JSON.parse(params.sorter);
-    dataSource = dataSource.sort((prev, next) => {
-      let sortNumber = 0;
-      (Object.keys(sorter) as Array<keyof API.RuleListItem>).forEach((key) => {
-        const nextSort = next?.[key] as number;
-        const preSort = prev?.[key] as number;
-        if (sorter[key] === 'descend') {
-          if (preSort - nextSort > 0) {
-            sortNumber += -1;
-          } else {
-            sortNumber += 1;
-          }
-          return;
+  if (typeof name === 'string' && name) {
+    dataSource = dataSource.filter((item) => item.name?.includes(name));
+  }
+  if (typeof filter === 'string' && filter) {
+    const filters = Object.entries(JSON.parse(filter) as Record<string, string[] | null>);
+    dataSource = dataSource.filter((item) =>
+      filters.every(([key, values]) =>
+        !values?.length || values.includes(String(item[key as keyof API.RuleListItem])),
+      ),
+    );
+  }
+  if (typeof sorter === 'string' && sorter) {
+    const sorters = Object.entries(JSON.parse(sorter)) as [keyof API.RuleListItem, string][];
+    dataSource.sort((prev, next) => {
+      for (const [key, order] of sorters) {
+        const left = prev[key];
+        const right = next[key];
+        let comparison = 0;
+        if (typeof left === 'number' && typeof right === 'number') {
+          comparison = left - right;
+        } else if (typeof left === 'string' && typeof right === 'string') {
+          comparison = left.localeCompare(right);
         }
-        if (preSort - nextSort > 0) {
-          sortNumber += 1;
-        } else {
-          sortNumber += -1;
-        }
-      });
-      return sortNumber;
+        if (comparison !== 0) return order === 'descend' ? -comparison : comparison;
+      }
+      return 0;
     });
   }
-  if (params.filter) {
-    const filter = JSON.parse(params.filter as any) as {
-      [key: string]: string[];
-    };
-    if (Object.keys(filter).length > 0) {
-      dataSource = dataSource.filter((item) => {
-        return (Object.keys(filter) as Array<keyof API.RuleListItem>).some((key) => {
-          if (!filter[key]) {
-            return true;
-          }
-          if (filter[key].includes(`${item[key]}`)) {
-            return true;
-          }
-          return false;
-        });
-      });
-    }
-  }
-
-  if (params.name) {
-    dataSource = dataSource.filter((data) => data?.name?.includes(params.name || ''));
-  }
+  const start = (current - 1) * pageSize;
   const result = {
-    data: dataSource,
-    total: tableListDataSource.length,
+    data: dataSource.slice(start, start + pageSize),
+    total: dataSource.length,
     success: true,
     pageSize,
-    current: parseInt(`${params.current}`, 10) || 1,
+    current,
   };
 
   return res.json(result);

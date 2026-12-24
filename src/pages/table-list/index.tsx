@@ -253,8 +253,8 @@ const TableList: React.FC = () => {
         search={{
           labelWidth: 120,
         }}
-        toolBarRender={() => [
-          <CreateForm key="create" reload={actionRef.current?.reload} />,
+        toolBarRender={(action) => [
+          <CreateForm key="create" reload={action?.reload} />,
         ]}
         request={rule}
         columns={columns}
