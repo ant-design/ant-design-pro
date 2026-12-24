@@ -1,6 +1,6 @@
 import { Area } from '@ant-design/plots';
 import { Statistic } from 'antd';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import useStyles from './index.style';
 
 function fixedZero(val: number) {
@@ -38,15 +38,9 @@ const ActiveChart = () => {
     };
   }, []);
 
-  // Memoize max and median to avoid double sort on every render
-  const { maxValue, medianValue } = useMemo(() => {
-    if (!activeData.length) return { maxValue: 0, medianValue: 0 };
-    const sorted = activeData.toSorted((a, b) => a.y - b.y);
-    return {
-      maxValue: sorted[sorted.length - 1]?.y ?? 0,
-      medianValue: sorted[Math.floor(sorted.length / 2)]?.y ?? 0,
-    };
-  }, [activeData]);
+  const sorted = activeData.toSorted((a, b) => a.y - b.y);
+  const maxValue = sorted[sorted.length - 1]?.y ?? 0;
+  const medianValue = sorted[Math.floor(sorted.length / 2)]?.y ?? 0;
 
   return (
     <div className={styles.activeChart}>

@@ -1,7 +1,7 @@
 import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, Tag } from 'antd';
 import { clsx } from 'clsx';
-import React, { type FC, useMemo, useState } from 'react';
+import React, { type FC, useState } from 'react';
 import useStyles from './index.style';
 
 const { CheckableTag } = Tag;
@@ -76,19 +76,16 @@ const TagSelect: FC<TagSelectProps> & {
     props.onChange?.(nextValue);
   };
 
-  // Memoize all tags to avoid recalculating on every render
-  const allTags = useMemo(() => {
-    const childrenArray = React.Children.toArray(
-      children,
-    ) as TagSelectOptionElement[];
-    return childrenArray.reduce<(string | number)[]>((acc, child) => {
-      if (isTagSelectOption(child)) acc.push(child.props.value);
-      return acc;
-    }, []);
-  }, [children]);
+  const childrenArray = React.Children.toArray(
+    children,
+  ) as TagSelectOptionElement[];
+  const allTags = childrenArray.reduce<(string | number)[]>((acc, child) => {
+    if (isTagSelectOption(child)) acc.push(child.props.value);
+    return acc;
+  }, []);
 
   // Use Set for O(1) lookups
-  const valueSet = useMemo(() => new Set(value || []), [value]);
+  const valueSet = new Set(value);
 
   const onSelectAll = (checked: boolean) => {
     setValue(checked ? [...allTags] : []);

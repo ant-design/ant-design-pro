@@ -8,13 +8,7 @@ import type {
 import XMarkdown from '@ant-design/x-markdown';
 import { useXChat } from '@ant-design/x-sdk';
 import { Avatar, Card } from 'antd';
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import type { ConversationItem, ParsedMessage } from './data';
 import { createChatProvider } from './service';
@@ -116,7 +110,7 @@ const roleConfig: BubbleListProps['role'] = {
 const ChatbotPage: React.FC = () => {
   const { styles } = useStyles();
   const idCounter = useRef(0);
-  const generateId = useCallback(() => `conv-${++idCounter.current}`, []);
+  const generateId = () => `conv-${++idCounter.current}`;
 
   const [conversations, setConversations] = useState<ConversationItem[]>([
     { key: 'default', label: '💬 新对话', group: '今天', isDraft: true },
@@ -164,7 +158,7 @@ const ChatbotPage: React.FC = () => {
   const [activeKey, setActiveKey] = useState<string>('default');
   const [inputValue, setInputValue] = useState('');
 
-  const provider = useMemo(() => createChatProvider() as any, []);
+  const [provider] = useState(createChatProvider);
   const { onRequest, abort, isRequesting, parsedMessages } = useXChat<
     any,
     ParsedMessage
@@ -196,30 +190,23 @@ const ChatbotPage: React.FC = () => {
     setActiveKey(key);
   };
 
-  const bubbleItems = useMemo<BubbleItemType[]>(
-    () =>
-      parsedMessages.map((msg) => {
-        const parsed = msg.message as ParsedMessage;
-        const isAI = parsed.role === 'assistant';
-        const thinkContent =
-          parsed.role === 'assistant' ? parsed.thinkContent : undefined;
+  const bubbleItems = parsedMessages.map((msg) => {
+    const parsed = msg.message;
+    const isAI = parsed.role === 'assistant';
+    const item: BubbleItemType = {
+      key: msg.id,
+      role: isAI ? 'ai' : 'user',
+      content: parsed.content,
+      loading: isAI && msg.status === 'loading',
+      status: msg.status,
+    };
 
-        const item: BubbleItemType = {
-          key: msg.id,
-          role: isAI ? 'ai' : 'user',
-          content: parsed.content,
-          loading: isAI && msg.status === 'loading',
-          status: msg.status,
-        };
+    if (isAI && parsed.thinkContent) {
+      item.header = <Think>{parsed.thinkContent}</Think>;
+    }
 
-        if (isAI && thinkContent) {
-          item.header = <Think>{thinkContent}</Think>;
-        }
-
-        return item;
-      }),
-    [parsedMessages],
-  );
+    return item;
+  });
 
   const hasMessages = parsedMessages.length > 0;
 

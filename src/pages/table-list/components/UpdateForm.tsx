@@ -9,7 +9,7 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { FormattedMessage, useIntl } from '@umijs/max';
 import { Modal, message } from 'antd';
-import React, { cloneElement, useCallback, useState } from 'react';
+import React, { cloneElement, useState } from 'react';
 import { updateRule } from '@/services/ant-design-pro/api';
 
 type UpdateFormProps = {
@@ -40,21 +40,18 @@ const UpdateForm: React.FC<UpdateFormProps> = (props) => {
     },
   });
 
-  const onCancel = useCallback(() => {
+  const onCancel = () => {
     setOpen(false);
-  }, []);
+  };
 
-  const onOpen = useCallback(() => {
+  const onOpen = () => {
     setOpen(true);
-  }, []);
+  };
 
-  const onFinish = useCallback(
-    async (values?: any) => {
-      await run({ data: values });
-      onCancel();
-    },
-    [onCancel, run],
-  );
+  const onFinish = async (values?: any) => {
+    await run({ data: values });
+    onCancel();
+  };
 
   return (
     <>

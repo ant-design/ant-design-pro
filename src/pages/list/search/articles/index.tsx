@@ -8,7 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Button, Card, Col, Flex, Form, List, Row, Select, Tag } from 'antd';
 import type { DefaultOptionType } from 'antd/es/select';
 import type { FC } from 'react';
-import React, { useMemo, useRef } from 'react';
+import React, { useRef } from 'react';
 import { ArticleListContent, StandardFormRow, TagSelect } from '@/components';
 import { categoryOptions } from '../../mock';
 import type { ListItemDataType } from './data.d';
@@ -18,27 +18,12 @@ import useStyles from './style.style';
 const FormItem = Form.Item;
 
 const pageSize = 5;
-const owners = [
-  {
-    id: 'wzj',
-    name: '我自己',
-  },
-  {
-    id: 'wjh',
-    name: '吴家豪',
-  },
-  {
-    id: 'zxx',
-    name: '周星星',
-  },
-  {
-    id: 'zly',
-    name: '赵丽颖',
-  },
-  {
-    id: 'ym',
-    name: '姚明',
-  },
+const ownerOptions: DefaultOptionType[] = [
+  { value: 'wzj', label: '我自己' },
+  { value: 'wjh', label: '吴家豪' },
+  { value: 'zxx', label: '周星星' },
+  { value: 'zly', label: '赵丽颖' },
+  { value: 'ym', label: '姚明' },
 ];
 const formItemLayout = {
   wrapperCol: {
@@ -136,15 +121,6 @@ const Articles: FC = () => {
         )}
       </Button>
     </div>
-  );
-
-  const ownerOptions = useMemo<DefaultOptionType[]>(
-    () =>
-      owners.map((item) => ({
-        label: item.name,
-        value: item.id,
-      })),
-    [],
   );
 
   return (

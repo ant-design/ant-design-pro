@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Button, Skeleton } from 'antd';
 import * as d3 from 'd3';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { feature } from 'topojson-client';
 import useStyles from './index.style';
 
@@ -138,20 +138,20 @@ export default function MonitorMap() {
     },
   });
 
-  const { validFeatures, maxVal, highlightFeatures } = useMemo(() => {
-    if (!geoData?.features) {
-      return { validFeatures: [], maxVal: 0, highlightFeatures: [] };
-    }
-    const valid = geoData.features.filter(
-      (f) => f.geometry && f.properties.cum_conf != null,
-    );
-    const max = valid.reduce((m, f) => Math.max(m, f.properties.cum_conf), 1);
-    const highlight = valid.filter((f) => f.properties.cum_conf > 2000);
-    return { validFeatures: valid, maxVal: max, highlightFeatures: highlight };
-  }, [geoData]);
-
   useEffect(() => {
     if (worldLoading || !worldData || !svgRef.current) return;
+
+    const validFeatures =
+      geoData?.features?.filter(
+        (f) => f.geometry && f.properties.cum_conf != null,
+      ) ?? [];
+    const maxVal = validFeatures.reduce(
+      (max, f) => Math.max(max, f.properties.cum_conf),
+      1,
+    );
+    const highlightFeatures = validFeatures.filter(
+      (f) => f.properties.cum_conf > 2000,
+    );
 
     let cancelled = false;
     const svg = d3.select(svgRef.current);
@@ -335,7 +335,7 @@ export default function MonitorMap() {
       resizeObserver.disconnect();
       svg.selectAll('*').interrupt();
     };
-  }, [worldData, worldLoading, validFeatures, maxVal, highlightFeatures]);
+  }, [worldData, worldLoading, geoData]);
 
   if (geoLoading || worldLoading) {
     return <Skeleton.Node active style={{ width: '100%', height: 356 }} />;

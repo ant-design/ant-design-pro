@@ -12,7 +12,7 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { FormattedMessage, useIntl } from '@umijs/max';
 import { Button, Drawer, type FormInstance, Input, message } from 'antd';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { removeRule, rule } from '@/services/ant-design-pro/api';
 import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
@@ -223,22 +223,18 @@ const TableList: React.FC = () => {
    *
    * @param selectedRows
    */
-  const handleRemove = useCallback(
-    async (selectedRows: API.RuleListItem[]) => {
-      if (!selectedRows?.length) {
-        messageApi.warning('请选择删除项');
+  const handleRemove = async (selectedRows: API.RuleListItem[]) => {
+    if (!selectedRows?.length) {
+      messageApi.warning('请选择删除项');
+      return;
+    }
 
-        return;
-      }
-
-      await delRun({
-        data: {
-          key: selectedRows.map((row) => row.key),
-        },
-      });
-    },
-    [delRun, messageApi.warning],
-  );
+    await delRun({
+      data: {
+        key: selectedRows.map((row) => row.key),
+      },
+    });
+  };
 
   return (
     <PageContainer>
