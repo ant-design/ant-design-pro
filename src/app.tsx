@@ -60,7 +60,10 @@ const LocaleDirection: React.FC<{ children: React.ReactNode }> = ({
   return (
     <ConfigProvider
       direction={rtl ? 'rtl' : 'ltr'}
-      theme={rtl ? { token: { fontFamily: arabicFontFamily } } : undefined}
+      // Always an object: antd mounts a different provider tree when theme goes
+      // undefined <-> object, which remounts children and drops unsaved input.
+      // An empty theme inherits the parent theme.
+      theme={rtl ? { token: { fontFamily: arabicFontFamily } } : {}}
     >
       {children}
     </ConfigProvider>
