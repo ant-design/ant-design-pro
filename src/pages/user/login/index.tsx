@@ -14,6 +14,7 @@ import {
 } from '@ant-design/pro-components';
 import {
   FormattedMessage,
+  getLocale,
   Helmet,
   SelectLang,
   useIntl,
@@ -395,7 +396,8 @@ const Login: React.FC = () => {
             <Button
               type="link"
               style={{
-                float: 'right',
+                // Float to the row's end: right in LTR, left in Arabic (RTL).
+                float: getLocale() === 'ar-EG' ? 'left' : 'right',
                 padding: 0,
               }}
             >

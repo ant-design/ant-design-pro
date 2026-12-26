@@ -278,6 +278,7 @@ const TableList: React.FC = () => {
               <FormattedMessage
                 id="pages.searchTable.item"
                 defaultMessage="项"
+                values={{ count: selectedRowsState.length }}
               />
               &nbsp;&nbsp;
               <span>
