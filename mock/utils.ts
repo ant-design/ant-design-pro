@@ -111,22 +111,34 @@ export const waitTime = (time: number = 100): Promise<boolean> => {
 /**
  * 生成模拟列表数据
  */
-export function fakeList(count: number) {
+export function fakeList(count: number, start = 0) {
+  const safeCount =
+    Number.isFinite(count) && count >= 0 ? Math.floor(count) : 0;
+  // The fake list stops after this offset, so paging cannot produce colliding ids.
+  const MAX_START = 10_000;
+  const offset = Number.isFinite(start) && start > 0 ? Math.floor(start) : 0;
+  if (offset > MAX_START) {
+    return [];
+  }
   const list = [];
-  for (let i = 0; i < count; i += 1) {
+  for (let i = 0; i < safeCount; i += 1) {
+    const index = offset + i;
     list.push({
-      id: `fake-list-${Math.random().toString(36).slice(2, 6)}${i}`,
-      owner: user[i % user.length],
-      title: titles[i % titles.length],
-      avatar: avatars[i % avatars.length],
-      cover: Math.floor(i / 4) % 2 === 0 ? covers[i % covers.length] : covers[3 - (i % covers.length)],
-      status: ['active', 'exception', 'normal'][i % 3],
+      id: `fake-list-${index}`,
+      owner: user[index % user.length],
+      title: titles[index % titles.length],
+      avatar: avatars[index % avatars.length],
+      cover:
+        Math.floor(index / covers.length) % 2 === 0
+          ? covers[index % covers.length]
+          : covers[covers.length - 1 - (index % covers.length)],
+      status: ['active', 'exception', 'normal'][index % 3],
       percent: Math.ceil(Math.random() * 50) + 50,
-      logo: avatars[i % 8],
+      logo: avatars[index % 8],
       href: 'https://ant.design',
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 2 * i).getTime(),
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2 * i).getTime(),
-      subDescription: desc[i % 5],
+      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 2 * index).getTime(),
+      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2 * index).getTime(),
+      subDescription: desc[index % 5],
       description: '在中台产品的研发过程中，会出现不同的设计规范和实现方式，但其中往往存在很多类似的页面和组件，这些类似的组件会被抽离成一套标准规范。',
       activeUser: Math.ceil(Math.random() * 100000) + 100000,
       newUser: Math.ceil(Math.random() * 1000) + 1000,
