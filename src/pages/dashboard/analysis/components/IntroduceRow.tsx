@@ -46,7 +46,7 @@ const IntroduceRow = ({
           <Trend
             flag="up"
             style={{
-              marginRight: 16,
+              marginInlineEnd: 16,
             }}
           >
             周同比
@@ -135,7 +135,7 @@ const IntroduceRow = ({
               <Trend
                 flag="up"
                 style={{
-                  marginRight: 16,
+                  marginInlineEnd: 16,
                 }}
               >
                 周同比

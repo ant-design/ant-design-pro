@@ -1,0 +1,18 @@
+export default {
+  'component.globalHeader.search': 'بحث',
+  'component.globalHeader.search.example1': 'مثال للبحث 1',
+  'component.globalHeader.search.example2': 'مثال للبحث 2',
+  'component.globalHeader.search.example3': 'مثال للبحث 3',
+  'component.globalHeader.help': 'المساعدة',
+  'component.globalHeader.historyVersion': 'الإصدارات السابقة',
+  'component.globalHeader.notification': 'الإشعارات',
+  'component.globalHeader.notification.empty': 'لقد اطلعت على جميع الإشعارات.',
+  'component.globalHeader.message': 'الرسائل',
+  'component.globalHeader.message.empty': 'لقد اطلعت على جميع الرسائل.',
+  'component.globalHeader.event': 'الأحداث',
+  'component.globalHeader.event.empty': 'لقد اطلعت على جميع الأحداث.',
+  'component.noticeIcon.clear': 'مسح',
+  'component.noticeIcon.cleared': 'تم المسح',
+  'component.noticeIcon.empty': 'لا توجد إشعارات',
+  'component.noticeIcon.view-more': 'عرض المزيد',
+};
