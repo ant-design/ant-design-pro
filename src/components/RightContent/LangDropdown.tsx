@@ -15,6 +15,7 @@ const localeLabelMap: Record<string, { emoji: string; label: string }> = {
   'id-ID': { emoji: '🇮🇩', label: 'Bahasa Indonesia' },
   'fa-IR': { emoji: '🇮🇷', label: 'فارسی' },
   'bn-BD': { emoji: '🇧🇩', label: 'বাংলা' },
+  'tr-TR': { emoji: '🇹🇷', label: 'Türkçe' },
 };
 
 const onLangClick: MenuProps['onClick'] = ({ key }) => {

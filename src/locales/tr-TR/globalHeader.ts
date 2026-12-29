@@ -1,0 +1,18 @@
+export default {
+  'component.globalHeader.search': 'Ara',
+  'component.globalHeader.search.example1': 'Arama örneği 1',
+  'component.globalHeader.search.example2': 'Arama örneği 2',
+  'component.globalHeader.search.example3': 'Arama örneği 3',
+  'component.globalHeader.help': 'Yardım',
+  'component.globalHeader.historyVersion': 'Önceki Sürümler',
+  'component.globalHeader.notification': 'Bildirim',
+  'component.globalHeader.notification.empty': 'Tüm bildirimleri gördünüz.',
+  'component.globalHeader.message': 'Mesaj',
+  'component.globalHeader.message.empty': 'Tüm mesajları gördünüz.',
+  'component.globalHeader.event': 'Etkinlik',
+  'component.globalHeader.event.empty': 'Tüm etkinlikleri gördünüz.',
+  'component.noticeIcon.clear': 'Temizle',
+  'component.noticeIcon.cleared': 'Temizlendi',
+  'component.noticeIcon.empty': 'Bildirim yok',
+  'component.noticeIcon.view-more': 'Daha fazla göster',
+};
