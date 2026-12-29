@@ -81,6 +81,8 @@ const BasicList: FC = () => {
   const { data: listData, isLoading: loading } = useQuery({
     queryKey: ['basic-list'],
     queryFn: () => queryFakeList({ count: 50 }).then((res) => res.data),
+    // A refetch from the stateless demo APIs would drop the changes made here
+    staleTime: Infinity,
   });
 
   const queryClient = useQueryClient();
@@ -94,8 +96,25 @@ const BasicList: FC = () => {
       }
       return addFakeList(params);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['basic-list'] });
+    // The demo APIs are stateless, so apply the change to the list on screen
+    onSuccess: (result, { method, params }) => {
+      queryClient.setQueryData(
+        ['basic-list'],
+        (old?: { list: BasicListItemDataType[] }) => {
+          const list = old?.list ?? [];
+          if (method === 'remove') {
+            return { list: list.filter((item) => item.id !== params.id) };
+          }
+          if (method === 'update') {
+            return {
+              list: list.map((item) =>
+                item.id === params.id ? { ...item, ...params } : item,
+              ),
+            };
+          }
+          return { list: [result.data.list[0], ...list] };
+        },
+      );
     },
   });
 
@@ -185,8 +204,12 @@ const BasicList: FC = () => {
   };
   const handleSubmit = (values: BasicListItemDataType) => {
     setDone(true);
-    const method = values?.id ? 'update' : 'add';
-    runListOperation(method, values);
+    // The form has no id field, so take it from the task being edited
+    if (current?.id) {
+      runListOperation('update', { ...values, id: current.id });
+    } else {
+      runListOperation('add', values);
+    }
   };
   return (
     <div>

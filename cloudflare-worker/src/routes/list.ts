@@ -53,7 +53,7 @@ app.post('/post_fake_list', async (c) => {
     case 'post':
       result.unshift({
         ...body,
-        id: `fake-list-${result.length}`,
+        id: `fake-list-${crypto.randomUUID()}`,
         createdAt: Date.now(),
       });
       break;
