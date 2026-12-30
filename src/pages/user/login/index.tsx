@@ -397,6 +397,7 @@ const Login: React.FC = () => {
               style={{
                 float: 'right',
                 height: 'auto',
+                lineHeight: 'inherit',
                 padding: 0,
                 border: 0,
               }}
