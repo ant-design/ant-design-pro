@@ -396,7 +396,9 @@ const Login: React.FC = () => {
               type="link"
               style={{
                 float: 'right',
+                height: 'auto',
                 padding: 0,
+                border: 0,
               }}
             >
               <FormattedMessage
