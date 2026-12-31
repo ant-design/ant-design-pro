@@ -110,7 +110,6 @@ const useStyles = createStyles(({ token }) => {
         },
       },
       '.ant-tabs-extra-content': { paddingRight: '24px', lineHeight: '55px' },
-      '.ant-card-head': { position: 'relative' },
       '.ant-card-head-title': { alignItems: 'normal' },
       [`@media screen and (max-width: ${token.screenMD}px)`]: {
         padding: '16px',
@@ -119,15 +118,29 @@ const useStyles = createStyles(({ token }) => {
         '.ant-tabs-content': {
           paddingTop: '30px',
         },
+        '.ant-card-head-wrapper': {
+          flexWrap: 'wrap',
+          rowGap: '8px',
+          paddingBlock: '12px',
+        },
+        '.ant-card-extra': { display: 'contents' },
       },
     },
     salesCardExtra: {
-      height: 'inherit',
+      display: 'flex',
+      alignItems: 'center',
+      [`@media screen and (max-width: ${token.screenSM}px)`]: {
+        display: 'contents',
+      },
     },
     salesTypeRadio: {
-      position: 'absolute',
-      right: '54px',
-      bottom: '12px',
+      // Not enough room next to the title on phones, so use a row of its own
+      [`@media screen and (max-width: ${token.screenSM}px)`]: {
+        order: 1,
+        width: '100%',
+        '.ant-segmented-item': { flex: '1 1 auto' },
+        '.ant-segmented-item-label': { paddingInline: '6px' },
+      },
     },
     offlineCard: {
       '.ant-tabs-ink-bar': { bottom: 'auto' },

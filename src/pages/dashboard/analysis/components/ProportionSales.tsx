@@ -23,7 +23,6 @@ const ProportionSales = ({
   const dropdownGroup = renderDropdownGroup();
   const extra = (
     <div className={styles.salesCardExtra}>
-      {dropdownGroup}
       <Segmented
         className={styles.salesTypeRadio}
         value={salesType}
@@ -35,6 +34,7 @@ const ProportionSales = ({
         ]}
         size="middle"
       />
+      {dropdownGroup}
     </div>
   );
   return (
